@@ -18,14 +18,14 @@
                         sans: ['Space Grotesk', 'sans-serif'],
                     },
                     colors: {
-                        clayzRed: '#FF2A54',
+                        clayzRed: '#CCFF00',
                         clayzBlack: '#0A0A0C',
                         clayzCard: '#121216',
-                        clayzNeon: '#FF2A54'
+                        clayzNeon: '#CCFF00'
                     },
                     boxShadow: {
-                        'neon-red': '0 0 25px rgba(255, 42, 84, 0.4)',
-                        'neon-glow': '0 0 35px rgba(255, 42, 84, 0.3)',
+                        'neon-red': '0 0 25px rgba(204, 255, 0, 0.4)',
+                        'neon-glow': '0 0 35px rgba(204, 255, 0, 0.3)',
                     }
                 }
             }
@@ -35,8 +35,8 @@
         body {
             background-color: #0A0A0C;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(255, 42, 84, 0.07) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(255, 42, 84, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 10% 20%, rgba(204, 255, 0, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(204, 255, 0, 0.05) 0%, transparent 40%);
         }
         .step-content {
             display: none;
@@ -49,26 +49,26 @@
         
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0A0A0C; }
-        ::-webkit-scrollbar-thumb { background: #FF2A54; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb { background: #CCFF00; border-radius: 3px; }
 
         #site-loader {
             transition: all 1s cubic-bezier(0.95, 0.05, 0.795, 0.035);
         }
         .glitch-text {
-            text-shadow: 0 0 20px rgba(255, 42, 84, 0.6);
+            text-shadow: 0 0 20px rgba(204, 255, 0, 0.6);
             animation: pulseGlow 2s infinite alternate;
         }
         @keyframes pulseGlow {
-            0% { text-shadow: 0 0 10px rgba(255, 42, 84, 0.5); opacity: 0.9; }
-            100% { text-shadow: 0 0 30px rgba(255, 42, 84, 0.9), 0 0 50px rgba(255, 42, 84, 0.4); opacity: 1; }
+            0% { text-shadow: 0 0 10px rgba(204, 255, 0, 0.5); opacity: 0.9; }
+            100% { text-shadow: 0 0 30px rgba(204, 255, 0, 0.9), 0 0 50px rgba(204, 255, 0, 0.4); opacity: 1; }
         }
         .laser-line {
             width: 100%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #FF2A54, transparent);
+            background: linear-gradient(90deg, transparent, #CCFF00, transparent);
             position: absolute;
             animation: scan 3s linear infinite;
-            box-shadow: 0 0 15px #FF2A54;
+            box-shadow: 0 0 15px #CCFF00;
         }
         @keyframes scan {
             0% { top: 0%; opacity: 0; }
@@ -78,7 +78,7 @@
         }
     </style>
 </head>
-<body class="text-gray-100 min-h-screen flex flex-col justify-between antialiased overflow-x-hidden selection:bg-clayzRed selection:text-white">
+<body class="text-gray-100 min-h-screen flex flex-col justify-between antialiased overflow-x-hidden selection:bg-clayzRed selection:text-black">
 
     <div id="site-loader" class="fixed inset-0 z-[9999] bg-[#050507] flex flex-col items-center justify-center overflow-hidden select-none">
         <canvas id="loader-canvas" class="absolute inset-0 opacity-40 pointer-events-none"></canvas>
@@ -136,7 +136,7 @@
                     <span class="text-xs font-bold tracking-widest text-clayzRed" id="stepIndicator">STEP 01/04</span>
                 </div>
                 <div class="h-[3px] w-full bg-white/5 flex gap-1 rounded-full overflow-hidden">
-                    <div id="bar-1" class="h-full w-1/4 bg-clayzRed transition-all duration-500 shadow-[0_0_10px_#FF2A54]"></div>
+                    <div id="bar-1" class="h-full w-1/4 bg-clayzRed transition-all duration-500 shadow-[0_0_10px_#CCFF00]"></div>
                     <div id="bar-2" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
                     <div id="bar-3" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
                     <div id="bar-4" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
@@ -154,7 +154,7 @@
                     </div>
                     
                     <div class="mb-6">
-                        <a href="https://x.com/CLAYZ_hq" target="_blank" onclick="document.getElementById('followCheck').value='true'" class="group/btn w-full bg-white text-black font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:bg-clayzRed hover:text-white hover:shadow-neon-red cursor-pointer">
+                        <a href="https://x.com/CLAYZ_hq" target="_blank" onclick="document.getElementById('followCheck').value='true'" class="group/btn w-full bg-white text-black font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:bg-clayzRed hover:text-black hover:shadow-neon-red cursor-pointer">
                             <span class="tracking-wider uppercase text-sm"><i class="fab fa-x-twitter mr-2"></i> Follow @CLAYZ_hq</span>
                             <i class="fas fa-arrow-right text-xs transform group-hover/btn:translate-x-1 transition"></i>
                         </a>
@@ -169,7 +169,7 @@
                         </div>
                     </div>
                     
-                    <button type="button" onclick="validateAndNext(1, 2)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#ff4b72] hover:opacity-90 text-white font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition active:scale-[0.99]">
+                    <button type="button" onclick="validateAndNext(1, 2)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition active:scale-[0.99]">
                         Validate & Next <i class="fas fa-chevron-right ml-1"></i>
                     </button>
                 </div>
@@ -191,7 +191,7 @@
                         <input type="url" id="rtLink" name="retweet_link" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="https://x.com/.../status/...">
                     </div>
 
-                    <button type="button" onclick="validateAndNext(2, 3)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#ff4b72] hover:opacity-90 text-white font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
+                    <button type="button" onclick="validateAndNext(2, 3)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
                         Verify Broadcast <i class="fas fa-chevron-right ml-1"></i>
                     </button>
                 </div>
@@ -210,7 +210,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="validateAndNext(3, 4)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#ff4b72] hover:opacity-90 text-white font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
+                    <button type="button" onclick="validateAndNext(3, 4)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
                         Lock Address <i class="fas fa-chevron-right ml-1"></i>
                     </button>
                 </div>
@@ -226,14 +226,13 @@
                         <textarea id="clayzAnswer" name="vision_answer" required rows="4" class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition resize-none" placeholder="Deconstruct your understanding of our ecosystem..."></textarea>
                     </div>
 
-                    <button type="submit" class="w-full mt-8 bg-white hover:bg-clayzRed hover:text-white hover:shadow-neon-red text-black font-bold py-4 rounded-xl tracking-[0.2em] uppercase text-xs transition duration-300">
+                    <button type="submit" class="w-full mt-8 bg-white hover:bg-clayzRed hover:text-black hover:shadow-neon-red text-black font-bold py-4 rounded-xl tracking-[0.2em] uppercase text-xs transition duration-300">
                         TRANSMIT APPLICATION <i class="fas fa-paper-plane ml-1"></i>
                     </button>
                 </div>
             </form>
         </div>
     </main>
-
     <div id="successModal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md select-none opacity-0 transition-opacity duration-300">
         <div class="w-full max-w-sm bg-clayzCard border border-clayzRed/40 rounded-2xl p-8 text-center shadow-neon-red transform scale-95 transition-transform duration-300 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-clayzRed"></div>
@@ -248,7 +247,7 @@
             <h3 class="text-xl font-bold tracking-[0.2em] uppercase text-white mb-2">LINK ESTABLISHED</h3>
             <p class="text-xs text-gray-400 tracking-wider mb-8 uppercase">Your application has been logged into the neural network.</p>
             
-            <button onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-clayzRed to-[#ff4b72] text-white font-bold py-3 rounded-xl tracking-widest uppercase text-xs shadow-neon-glow transition active:scale-[0.98]">
+            <button onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-clayzRed to-[#D4FF33] text-black font-bold py-3 rounded-xl tracking-widest uppercase text-xs shadow-neon-glow transition active:scale-[0.98]">
                 CLOSE SYSTEM
             </button>
         </div>
@@ -282,7 +281,7 @@
 
         function drawParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'rgba(255, 42, 84, 0.5)';
+            ctx.fillStyle = 'rgba(204, 255, 0, 0.5)';
             
             particles.forEach((p, index) => {
                 p.y += p.speedY;
@@ -299,7 +298,7 @@
                     const p2 = particles[j];
                     const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
                     if (dist < 120) {
-                        ctx.strokeStyle = `rgba(255, 42, 84, ${0.15 - dist/120})`;
+                        ctx.strokeStyle = `rgba(204, 255, 0, ${0.15 - dist/120})`;
                         ctx.lineWidth = 0.5;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
@@ -335,7 +334,7 @@
                     clearInterval(loadInterval);
                     clearInterval(hexInterval);
                     statusText.innerText = logSteps[3];
-                    statusText.style.color = '#FF2A54';
+                    statusText.style.color = '#CCFF00';
                     
                     setTimeout(() => {
                         loader.style.transform = 'scale(1.05)';
@@ -389,9 +388,9 @@
                 const bar = document.getElementById(`bar-${i}`);
                 if (i <= next) {
                     bar.classList.remove('bg-white/5');
-                    bar.classList.add('bg-clayzRed', 'shadow-[0_0_10px_#FF2A54]');
+                    bar.classList.add('bg-clayzRed', 'shadow-[0_0_10px_#CCFF00]');
                 } else {
-                    bar.classList.remove('bg-clayzRed', 'shadow-[0_0_10px_#FF2A54]');
+                    bar.classList.remove('bg-clayzRed', 'shadow-[0_0_10px_#CCFF00]');
                     bar.classList.add('bg-white/5');
                 }
             }
@@ -433,7 +432,7 @@
                         <i class="fas fa-exclamation-triangle text-4xl text-clayzRed"></i>
                         <h2 class="text-xl font-bold tracking-[0.2em] text-white uppercase">TRANSMISSION FAILED</h2>
                         <p class="text-xs text-gray-400">Please try again or check your network link.</p>
-                        <button onclick="window.location.reload()" class="mt-4 px-6 py-2 bg-clayzRed text-white font-bold rounded-xl text-xs uppercase tracking-widest">Retry</button>
+                        <button onclick="window.location.reload()" class="mt-4 px-6 py-2 bg-clayzRed text-black font-bold rounded-xl text-xs uppercase tracking-widest">Retry</button>
                     </div>
                 `;
             });
