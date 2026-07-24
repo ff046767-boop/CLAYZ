@@ -121,119 +121,133 @@
             <a href="#" class="hover:text-clayzRed transition">Lore</a>
             <a href="#" class="hover:text-clayzRed transition">Artifacts</a>
             <span class="text-white/20">|</span>
-            <span class="text-clayzRed animate-pulse">Status: Phase 01 Active</span>
+            <span class="text-clayzRed animate-pulse">Status: Phase 01 Closed</span>
         </div>
     </header>
-
     <main class="flex-grow flex items-center justify-center p-4 my-12">
         <div class="w-full max-w-xl bg-clayzCard/80 border border-white/10 rounded-2xl p-8 md:p-10 backdrop-blur-xl shadow-neon-red relative overflow-hidden group">
             
             <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-clayzRed to-transparent"></div>
             
-            <div class="mb-10">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Verification Protocol</span>
-                    <span class="text-xs font-bold tracking-widest text-clayzRed" id="stepIndicator">STEP 01/04</span>
+            <!-- Waitlist Closed UI -->
+            <div id="closedMessage" class="text-center py-10 space-y-6">
+                <div class="w-20 h-20 bg-clayzRed/10 border border-clayzRed rounded-full flex items-center justify-center mx-auto mb-6 shadow-neon-glow">
+                    <i class="fas fa-lock text-3xl text-clayzRed"></i>
                 </div>
-                <div class="h-[3px] w-full bg-white/5 flex gap-1 rounded-full overflow-hidden">
-                    <div id="bar-1" class="h-full w-1/4 bg-clayzRed transition-all duration-500 shadow-[0_0_10px_#CCFF00]"></div>
-                    <div id="bar-2" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
-                    <div id="bar-3" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
-                    <div id="bar-4" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
+                <h2 class="text-2xl md:text-3xl font-bold tracking-[0.2em] text-white uppercase">WAITLIST CLOSED</h2>
+                <p class="text-sm text-gray-400 tracking-wider">The neural link architecture is currently at maximum capacity. New submissions have been disabled.</p>
+                <div class="pt-6 font-mono text-xs text-clayzRed tracking-widest uppercase">
+                    [ SECURE NODE LOCKED ]
                 </div>
             </div>
 
-            <form id="clayzMegaForm" action="https://api.lazyforms.com/f/871b67ae-2796-4035-920d-2fb418cda747" method="POST" onsubmit="return executeFinalSubmit(event)">
-                
-                <input type="hidden" name="_append" value="true">
-
-                <div class="step-content active-block active-fade" id="step-1">
-                    <div class="space-y-2 mb-8">
-                        <h2 class="text-2xl font-bold tracking-tight uppercase">Initiate Neural Link</h2>
-                        <p class="text-sm text-gray-400">Establish connection by following the core network on X.</p>
+            <!-- Original Form (Hidden for Waitlist Close) -->
+            <div id="waitlistFormContainer" style="display: none;">
+                <div class="mb-10">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gray-400">Verification Protocol</span>
+                        <span class="text-xs font-bold tracking-widest text-clayzRed" id="stepIndicator">STEP 01/04</span>
                     </div>
+                    <div class="h-[3px] w-full bg-white/5 flex gap-1 rounded-full overflow-hidden">
+                        <div id="bar-1" class="h-full w-1/4 bg-clayzRed transition-all duration-500 shadow-[0_0_10px_#CCFF00]"></div>
+                        <div id="bar-2" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
+                        <div id="bar-3" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
+                        <div id="bar-4" class="h-full w-1/4 bg-white/5 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <form id="clayzMegaForm" action="https://api.lazyforms.com/f/871b67ae-2796-4035-920d-2fb418cda747" method="POST" onsubmit="return executeFinalSubmit(event)">
                     
-                    <div class="mb-6">
-                        <a href="https://x.com/CLAYZ_hq" target="_blank" onclick="document.getElementById('followCheck').value='true'" class="group/btn w-full bg-white text-black font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:bg-clayzRed hover:text-black hover:shadow-neon-red cursor-pointer">
-                            <span class="tracking-wider uppercase text-sm"><i class="fab fa-x-twitter mr-2"></i> Follow @CLAYZ_hq</span>
-                            <i class="fas fa-arrow-right text-xs transform group-hover/btn:translate-x-1 transition"></i>
-                        </a>
-                        <input type="hidden" id="followCheck" value="false" name="followed_x">
-                    </div>
+                    <input type="hidden" name="_append" value="true">
 
-                    <div class="space-y-2">
-                        <label class="text-xs uppercase tracking-widest text-gray-400 block">X Handles (Username)</label>
-                        <div class="relative">
-                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">@</span>
-                            <input type="text" id="xUsername" name="x_username" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-10 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="your_handle">
+                    <div class="step-content active-block active-fade" id="step-1">
+                        <div class="space-y-2 mb-8">
+                            <h2 class="text-2xl font-bold tracking-tight uppercase">Initiate Neural Link</h2>
+                            <p class="text-sm text-gray-400">Establish connection by following the core network on X.</p>
                         </div>
-                    </div>
-                    
-                    <button type="button" onclick="validateAndNext(1, 2)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition active:scale-[0.99]">
-                        Validate & Next <i class="fas fa-chevron-right ml-1"></i>
-                    </button>
-                </div>
-
-                <div class="step-content" id="step-2">
-                    <div class="space-y-2 mb-8">
-                        <h2 class="text-2xl font-bold tracking-tight uppercase">Amplify Broadcast</h2>
-                        <p class="text-sm text-gray-400">Interact with the genesis transmission to log your footprint.</p>
-                    </div>
-
-                    <div class="mb-6">
-                        <!-- ဒီနေရာမှာ သင်ပြောင်းချင်တဲ့ Link ကို ထည့်သွင်းပေးထားပါတယ် -->
-                        <a href="https://x.com/CLAYZ_hq/status/2078127794177941932?s=20" target="_blank" class="group/btn w-full bg-transparent border border-white/10 hover:border-clayzRed/50 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:shadow-neon-glow cursor-pointer">
-                            <span class="tracking-wider uppercase text-sm text-clayzRed"><i class="fas fa-bolt mr-2 animate-bounce"></i> Like, RT & Comment Post</span>
-                        </a>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-xs uppercase tracking-widest text-gray-400 block">Proof of Interaction (Retweet Link)</label>
-                        <input type="url" id="rtLink" name="retweet_link" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="https://x.com/.../status/...">
-                    </div>
-
-                    <button type="button" onclick="validateAndNext(2, 3)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
-                        Verify Broadcast <i class="fas fa-chevron-right ml-1"></i>
-                    </button>
-                </div>
-
-                <div class="step-content" id="step-3">
-                    <div class="space-y-2 mb-8">
-                        <h2 class="text-2xl font-bold tracking-tight uppercase">Secure Asset Vault</h2>
-                        <p class="text-sm text-gray-400">Input your non-custodial cryptographic address for secure drop allocation.</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-xs uppercase tracking-widest text-gray-400 block">EVM Wallet Address</label>
-                        <div class="relative">
-                            <input type="text" id="walletAddress" name="wallet_address" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-4 pr-12 text-white font-mono text-sm placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="0x...">
-                            <i class="fas fa-wallet absolute right-4 top-1/2 -translate-y-1/2 text-gray-600"></i>
+                        
+                        <div class="mb-6">
+                            <a href="https://x.com/CLAYZ_hq" target="_blank" onclick="document.getElementById('followCheck').value='true'" class="group/btn w-full bg-white text-black font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:bg-clayzRed hover:text-black hover:shadow-neon-red cursor-pointer">
+                                <span class="tracking-wider uppercase text-sm"><i class="fab fa-x-twitter mr-2"></i> Follow @CLAYZ_hq</span>
+                                <i class="fas fa-arrow-right text-xs transform group-hover/btn:translate-x-1 transition"></i>
+                            </a>
+                            <input type="hidden" id="followCheck" value="false" name="followed_x">
                         </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 block">X Handles (Username)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">@</span>
+                                <input type="text" id="xUsername" name="x_username" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-10 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="your_handle">
+                            </div>
+                        </div>
+                        
+                        <button type="button" onclick="validateAndNext(1, 2)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition active:scale-[0.99]">
+                            Validate & Next <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
                     </div>
 
-                    <button type="button" onclick="validateAndNext(3, 4)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
-                        Lock Address <i class="fas fa-chevron-right ml-1"></i>
-                    </button>
-                </div>
+                    <div class="step-content" id="step-2">
+                        <div class="space-y-2 mb-8">
+                            <h2 class="text-2xl font-bold tracking-tight uppercase">Amplify Broadcast</h2>
+                            <p class="text-sm text-gray-400">Interact with the genesis transmission to log your footprint.</p>
+                        </div>
 
-                <div class="step-content" id="step-4">
-                    <div class="space-y-2 mb-8">
-                        <h2 class="text-2xl font-bold tracking-tight uppercase">The Ideology Test</h2>
-                        <p class="text-sm text-gray-400">In your own words, prove your alignment with the vision.</p>
+                        <div class="mb-6">
+                            <a href="https://x.com/CLAYZ_hq/status/2078127794177941932?s=20" target="_blank" class="group/btn w-full bg-transparent border border-white/10 hover:border-clayzRed/50 text-white font-bold py-4 px-6 rounded-xl flex justify-between items-center transition-all duration-300 hover:shadow-neon-glow cursor-pointer">
+                                <span class="tracking-wider uppercase text-sm text-clayzRed"><i class="fas fa-bolt mr-2 animate-bounce"></i> Like, RT & Comment Post</span>
+                            </a>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 block">Proof of Interaction (Retweet Link)</label>
+                            <input type="url" id="rtLink" name="retweet_link" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="https://x.com/.../status/...">
+                        </div>
+
+                        <button type="button" onclick="validateAndNext(2, 3)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
+                            Verify Broadcast <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
                     </div>
 
-                    <div class="space-y-2">
-                        <label class="text-xs uppercase tracking-widest text-gray-400 block">How did you find us?</label>
-                        <textarea id="clayzAnswer" name="vision_answer" required rows="4" class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition resize-none" placeholder="Deconstruct your understanding of our ecosystem..."></textarea>
+                    <div class="step-content" id="step-3">
+                        <div class="space-y-2 mb-8">
+                            <h2 class="text-2xl font-bold tracking-tight uppercase">Secure Asset Vault</h2>
+                            <p class="text-sm text-gray-400">Input your non-custodial cryptographic address for secure drop allocation.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 block">EVM Wallet Address</label>
+                            <div class="relative">
+                                <input type="text" id="walletAddress" name="wallet_address" required class="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-4 pr-12 text-white font-mono text-sm placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition" placeholder="0x...">
+                                <i class="fas fa-wallet absolute right-4 top-1/2 -translate-y-1/2 text-gray-600"></i>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="validateAndNext(3, 4)" class="w-full mt-8 bg-gradient-to-r from-clayzRed to-[#D4FF33] hover:opacity-90 text-black font-bold py-4 rounded-xl tracking-widest uppercase text-xs transition">
+                            Lock Address <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
                     </div>
 
-                    <button type="submit" class="w-full mt-8 bg-white hover:bg-clayzRed hover:text-black hover:shadow-neon-red text-black font-bold py-4 rounded-xl tracking-[0.2em] uppercase text-xs transition duration-300">
-                        TRANSMIT APPLICATION <i class="fas fa-paper-plane ml-1"></i>
-                    </button>
-                </div>
-            </form>
+                    <div class="step-content" id="step-4">
+                        <div class="space-y-2 mb-8">
+                            <h2 class="text-2xl font-bold tracking-tight uppercase">The Ideology Test</h2>
+                            <p class="text-sm text-gray-400">In your own words, prove your alignment with the vision.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 block">How did you find us?</label>
+                            <textarea id="clayzAnswer" name="vision_answer" required rows="4" class="w-full bg-black/40 border border-white/10 rounded-xl py-4 px-4 text-white placeholder-gray-600 focus:outline-none focus:border-clayzRed focus:ring-1 focus:ring-clayzRed transition resize-none" placeholder="Deconstruct your understanding of our ecosystem..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full mt-8 bg-white hover:bg-clayzRed hover:text-black hover:shadow-neon-red text-black font-bold py-4 rounded-xl tracking-[0.2em] uppercase text-xs transition duration-300">
+                            TRANSMIT APPLICATION <i class="fas fa-paper-plane ml-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </main>
+
     <div id="successModal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md select-none opacity-0 transition-opacity duration-300">
         <div class="w-full max-w-sm bg-clayzCard border border-clayzRed/40 rounded-2xl p-8 text-center shadow-neon-red transform scale-95 transition-transform duration-300 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-clayzRed"></div>
